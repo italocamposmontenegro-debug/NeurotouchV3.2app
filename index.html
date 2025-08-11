@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>NeuroTouch — Neurorehabilitación Cognitivo-Motora</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header>
+  <img src="branding/logo-256.png" class="logo" alt="logo">
+  <div>
+    <h1>NeuroTouch: Entrenamiento Cognitivo-Motor para la Neurorehabilitación</h1>
+    <p>V3.2 — Branding + Informe imprimible (PDF) — Optimizada para iPhone.</p>
+  </div>
+</header>
+<main>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="home" type="button">Inicio</button>
+    <button class="tab" data-tab="perms" type="button">Permiso</button>
+    <button class="tab" data-tab="calib" type="button">Calibración</button>
+    <button class="tab" data-tab="session" type="button">Sesión guiada</button>
+    <button class="tab" data-tab="tremor" type="button">Temblor</button>
+    <button class="tab" data-tab="amp" type="button">Amplitud–Velocidad</button>
+    <button class="tab" data-tab="rhythm" type="button">Ritmo</button>
+    <button class="tab" data-tab="sway" type="button">Sway</button>
+    <button class="tab" data-tab="report" type="button">Informe</button>
+    <button class="tab" data-tab="branding" type="button">Branding</button>
+  </nav>
+
+  <section id="home" class="panel active">
+    <div class="card">
+      <h2>Elegir módulo</h2>
+      <div class="home-grid">
+        <button class="home-btn" data-go="calib"><strong>Calibración</strong><span class="small">Auto‑umbral y BPM</span></button>
+        <button class="home-btn" data-go="session"><strong>Sesión guiada</strong><span class="small">Presets Clínica / Tronco</span></button>
+        <button class="home-btn" data-go="tremor"><strong>Temblor</strong><span class="small">Pico y potencia</span></button>
+        <button class="home-btn" data-go="amp"><strong>Amplitud–Velocidad</strong><span class="small">Rango, vel pico, CV</span></button>
+        <button class="home-btn" data-go="rhythm"><strong>Ritmo</strong><span class="small">Desfase, SD, % on‑beat</span></button>
+        <button class="home-btn" data-go="sway"><strong>Sway</strong><span class="small">RMS, path, área</span></button>
+        <button class="home-btn" data-go="report"><strong>Informe</strong><span class="small">Resumen y PDF</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="perms" class="panel">
+    <div class="card"><h2>Permiso de movimiento</h2>
+      <div class="btn-row"><button id="btnPerm" class="btn primary" type="button">Otorgar permiso</button><span id="permState" class="small">Estado: desconocido</span></div>
+      <div class="kpi">
+        <div class="box"><strong>Frecuencia estimada</strong><span id="hz">— Hz</span></div>
+        <div class="box"><strong>Último ax, ay, az</strong><span id="acc">—</span></div>
+        <div class="box"><strong>Último dps β/γ</strong><span id="gyro">—</span></div>
+      </div>
+      <div class="canvas-wrap"><canvas id="scope"></canvas></div>
+    </div>
+  </section>
+
+  <section id="calib" class="panel">
+    <div class="card"><h2>Calibración</h2>
+      <div class="controls"><label>Duración (s) <input id="cbDur" type="number" min="10" step="5" value="20"></label>
+        <label>Eje gesto <select id="cbAxis"><option value="beta">β</option><option value="gamma">γ</option></select></label>
+      </div>
+      <div class="kpi">
+        <div class="box"><strong>Umbral ciclo</strong><span id="cbThr">— °/s</span></div>
+        <div class="box"><strong>Rango objetivo</strong><span id="cbRange">— °</span></div>
+        <div class="box"><strong>BPM sugerido</strong><span id="cbBpm">—</span></div>
+      </div>
+      <div class="canvas-wrap"><canvas id="cbPlot"></canvas></div>
+      <div class="btn-row">
+        <button id="cbStart" class="btn primary" type="button">Iniciar</button>
+        <button id="cbStop" class="btn danger" type="button" disabled>Detener</button>
+        <button id="cbApply" class="btn ghost" type="button" disabled>Aplicar a sesión</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="session" class="panel">
+    <div class="card"><h2>Sesión guiada</h2>
+      <div class="controls">
+        <label>Preset
+          <select id="ssPreset">
+            <option value="clinica">Clínica rápida (Tr 30s → Amp 60s → Rit 90s → Sway 45s)</option>
+            <option value="tronco">Tronco/Gait (Sway 45s → Rit 60s → Amp 60s)</option>
+          </select>
+        </label>
+        <label>BPM (ritmo) <input id="ssBpm" type="number" min="30" max="180" value="70"></label>
+      </div>
+      <div class="kpi">
+        <div class="box"><strong>Bloque</strong><span id="ssNow">—</span></div>
+        <div class="box"><strong>Restante</strong><span id="ssTime">— s</span></div>
+        <div class="box"><strong>Estado</strong><span id="ssState">—</span></div>
+      </div>
+      <div class="btn-row">
+        <button id="ssStart" class="btn primary" type="button">Iniciar sesión</button>
+        <button id="ssStop" class="btn danger" type="button" disabled>Detener</button>
+        <button id="ssRepeat" class="btn ghost" type="button" disabled>Repetir sesión</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tremor" class="panel">
+    <div class="card"><h2>Temblor</h2>
+      <div class="controls">
+        <label>Duración (s) <input id="trDur" type="number" min="10" step="5" value="30"></label>
+        <label>Modo <select id="trMode"><option value="reposo">Reposo</option><option value="postural">Postural</option><option value="accion">Acción</option></select></label>
+      </div>
+      <div class="kpi"><div class="box"><strong>Pico</strong><span id="trFp">— Hz</span></div><div class="box"><strong>Pot 3–12</strong><span id="trPow">— %</span></div><div class="box"><strong>Var</strong><span id="trVar">—</span></div></div>
+      <div class="canvas-wrap"><canvas id="trPlot"></canvas></div>
+      <div class="btn-row"><button id="trStart" class="btn primary" type="button">Iniciar</button><button id="trStop" class="btn danger" type="button" disabled>Detener</button></div>
+    </div>
+  </section>
+
+  <section id="amp" class="panel">
+    <div class="card"><h2>Amplitud–Velocidad</h2>
+      <div class="controls">
+        <label>Duración (s) <input id="amDur" type="number" min="10" step="5" value="60"></label>
+        <label>Umbral (°/s) <input id="amThresh" type="number" min="10" step="5" value="30"></label>
+        <label>Eje <select id="amAxis"><option value="beta">β</option><option value="gamma">γ</option></select></label>
+      </div>
+      <div class="kpi"><div class="box"><strong>Rango</strong><span id="amRange">— °</span></div><div class="box"><strong>Vel pico</strong><span id="amVpk">— °/s</span></div><div class="box"><strong>CV</strong><span id="amCV">— %</span></div></div>
+      <div class="canvas-wrap"><canvas id="amPlot"></canvas></div>
+      <div class="btn-row"><button id="amStart" class="btn primary" type="button">Iniciar</button><button id="amStop" class="btn danger" type="button" disabled>Detener</button></div>
+    </div>
+  </section>
+
+  <section id="rhythm" class="panel">
+    <div class="card"><h2>Ritmo</h2>
+      <div class="controls">
+        <label>BPM <input id="rhBpm" type="number" min="30" max="180" value="70"></label>
+        <label>Duración (s) <input id="rhDur" type="number" min="10" step="5" value="90"></label>
+        <label>Eje <select id="rhAxis"><option value="beta">β</option><option value="gamma">γ</option></select></label>
+        <label>Umbral (°/s) <input id="rhThresh" type="number" min="10" step="5" value="25"></label>
+        <label>Click <select id="rhClick"><option value="on">ON</option><option value="off">OFF</option></select></label>
+      </div>
+      <div class="kpi"><div class="box"><strong>Desfase</strong><span id="rhMean">— ms</span></div><div class="box"><strong>SD</strong><span id="rhSD">— ms</span></div><div class="box"><strong>On‑beat</strong><span id="rhOn">— %</span></div></div>
+      <div class="canvas-wrap"><canvas id="rhPlot"></canvas></div>
+      <div class="btn-row"><button id="rhStart" class="btn primary" type="button">Iniciar</button><button id="rhStop" class="btn danger" type="button" disabled>Detener</button></div>
+      <div class="flash" id="rhFlash"></div>
+    </div>
+  </section>
+
+  <section id="sway" class="panel">
+    <div class="card"><h2>Sway</h2>
+      <div class="controls">
+        <label>Duración (s) <input id="swDur" type="number" min="10" step="5" value="45"></label>
+        <label>Modo <select id="swMode"><option value="sedente">Sedente</option><option value="bipedest">Bipedestación</option></select></label>
+      </div>
+      <div class="kpi"><div class="box"><strong>RMS</strong><span id="swRms">— °</span></div><div class="box"><strong>Path</strong><span id="swPath">— °</span></div><div class="box"><strong>Área</strong><span id="swArea">— u²</span></div></div>
+      <div class="canvas-wrap"><canvas id="swPlot"></canvas></div>
+      <div class="btn-row"><button id="swStart" class="btn primary" type="button">Iniciar</button><button id="swStop" class="btn danger" type="button" disabled>Detener</button></div>
+    </div>
+  </section>
+
+  <section id="report" class="panel">
+    <div class="card">
+      <h2>Informe de sesión</h2>
+      <div class="controls">
+        <label>Paciente (ID) <input id="rpPid" placeholder="ej. P001"></label>
+        <label>Clínica/Contexto <input id="rpCtx" placeholder="ej. sedente, férula, mano derecha"></label>
+      </div>
+      <div class="btn-row">
+        <button id="rpBuild" class="btn primary" type="button">Generar resumen</button>
+        <button id="rpPrint" class="btn" type="button">Imprimir / Guardar PDF</button>
+        <button id="rpClear" class="btn ghost" type="button">Limpiar</button>
+      </div>
+      <div id="rpOut" class="card" style="margin:12px 0"></div>
+    </div>
+  </section>
+
+  <section id="branding" class="panel">
+    <div class="card">
+      <h2>Branding</h2>
+      <div class="controls">
+        <label>Color primario <input id="brColor" type="color" value="#2a5bd7"></label>
+        <button id="brApply" class="btn" type="button">Aplicar</button>
+      </div>
+      <p class="small">Puedes reemplazar <code>branding/logo-256.png</code> y <code>branding/logo-512.png</code> por tu logo. El color primario se guarda localmente.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="actions">
+    <button id="btnExport" class="btn ghost" type="button">Exportar CSV</button>
+    <button id="installBtn" class="btn install" type="button">Habilitar modo offline</button>
+  </div>
+  <span class="footnote">Desarrollado por Italo Campos · NeuroTouch · V3.2 (Branding + Informe)</span>
+</footer>
+
+<audio id="tone" preload="auto"><source src="tones/beep.wav" type="audio/wav"></audio>
+
+<script src="app.js"></script>
+<script>
+const panels = document.querySelectorAll('.panel'), tabs = document.querySelectorAll('.tab');
+function go(tabId){ tabs.forEach(x=>x.classList.remove('active')); panels.forEach(p=>p.classList.remove('active')); document.querySelector(`.tab[data-tab="${tabId}"]`).classList.add('active'); document.getElementById(tabId).classList.add('active'); }
+tabs.forEach(t=>t.addEventListener('click', ()=> go(t.dataset.tab)));
+document.querySelectorAll('.home-btn').forEach(b=> b.addEventListener('click', ()=> go(b.dataset.go)));
+document.getElementById('installBtn').addEventListener('click', async () => { if('serviceWorker' in navigator){ try{ await navigator.serviceWorker.register('./sw.js'); alert('Offline habilitado'); }catch(e){ alert('No se pudo habilitar offline: '+e); } } else { alert('No soporta Service Workers.'); }});
+</script>
+</body></html>
